@@ -4,15 +4,15 @@
 **Path:** Path 2 · Full Build (AI-assisted)
 **Live site:** https://bmis235-html-4.pages.dev
 
-A study site that uses my fitness tracker (WHOOP) to plan and track studying. The problem statement is at the top of the home page.
+A site to stop my WHOOP recovery score from deciding my day before it starts. The problem statement is at the top of the home page.
 
 ## Pages
 - `index.html`: The Problem, My Tools, Did It Work?
-- `planner.html`: Study Planner. Enter the morning's recovery and sleep, get a study plan and a bedtime.
-- `tracker.html`: Sleep vs Scores. Logs quiz and exam scores next to that day's recovery and sleep.
+- `morning.html`: Morning Start. A wake-up checklist and a 10-minute start on my first task, then my recovery score unlocks.
+- `tracker.html`: Score First vs Start First. A nightly log that compares days I checked my score first with days I started first.
 
 ## What made what
-- **I decided:** the problem, the problem statement, the targets, and using my fitness tracker data.
+- **I decided:** the problem, the problem statement, the goals, and getting going before I check my score.
 - **Claude built:** the HTML, CSS and JavaScript.
 
 Data is saved in the browser (localStorage) on the device you use.

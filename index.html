@@ -1,90 +1,88 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Christmas Wonderland</title>
-    <meta name="author" content="Your Name">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Carlos">
+  <title>Recharge | Home</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2740%27 fill=%27none%27 stroke=%27%2316ec06%27 stroke-width=%2714%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-
-<header>
-    <h1>🎄 Christmas Wonderland 🎄</h1>
-    <p>Welcome to the most wonderful time of the year!</p>
-</header>
-
-<nav>
-   
-<nav>
-    <a href="index.html">
-        <img src="img/home.png" alt="Home">
-    </a>
-
-    <a href="page1.html">
-        <img src="img/page1.png" alt="Christmas Traditions">
-    </a>
-
-    <a href="page2.html">
-        <img src="img/page2.png" alt="Christmas Foods">
-    </a>
-
-    <a href="page3.html">
-        <img src="img/page3.png" alt="Christmas Music">
-    </a>
-</nav>
-
-
-<main>
-    <h2>Welcome to Christmas!</h2>
-
-    <p>
-        Christmas is a special holiday celebrated around
-        the world. It is a time for family, friends, giving,
-        decorating, and spreading happiness.
-    </p>
-
-    <p>
-        From beautiful Christmas lights to decorated trees
-        and presents under the tree, Christmas brings
-        people together and creates unforgettable memories.
-    </p>
-
-    <h2>What Makes Christmas Special?</h2>
-
-    <ul>
-        <li>Decorating Christmas trees</li>
-        <li>Exchanging gifts</li>
-        <li>Spending time with family</li>
-        <li>Listening to Christmas music</li>
-        <li>Eating delicious holiday food</li>
-    </ul>
-
-    <div class="showcase">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Re<span>charge</span></a>
+      <nav aria-label="Main menu">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="planner.html">Study Planner</a></li>
+          <li><a href="tracker.html">Sleep vs Scores</a></li>
+        </ul>
+      </nav>
     </div>
+  </header>
 
-    <p>
-        Learn more about Christmas at
-        <a href="https://www.history.com/topics/christmas">
-        History.com</a>.
-    </p>
+  <main class="wrap">
 
-    <p>
-        New: see how links find files with the
-        <a href="learn.html">Sleigh Path Finder</a> 🛷
-    </p>
+    <!-- THE PROBLEM: Carlos writes these three lines himself, no AI -->
+    <section class="card yours" aria-labelledby="problem-heading">
+      <span class="label">The Problem · Carlos writes this part</span>
+      <h1 id="problem-heading">The Problem</h1>
+      <dl>
+        <dt>The problem:</dt>
+        <dd>Carlos: replace this with what's hard for you in school, and which class. Write it yourself.</dd>
 
-    <p>
-     <a href="mailto:cmurillomurillopavon@zagmail.gonzaga.edu">
-    Email me
-</a>   
-     
-    </p>
-</main>
+        <dt>How I know it's real:</dt>
+        <dd>Carlos: replace this with your proof, like your WHOOP sleep and recovery numbers plus a grade or quiz score.</dd>
 
-<footer>
-    Built by Carlos · BMIS 235
-</footer>
+        <dt>What "fixed" looks like:</dt>
+        <dd>Carlos: replace this with a target you can measure, like a sleep or recovery number and a score on your next quiz.</dd>
+      </dl>
+    </section>
 
+    <!-- MY TOOLS -->
+    <section aria-labelledby="tools-heading">
+      <span class="label">My Tools</span>
+      <h2 id="tools-heading">Use my fitness tracker to study smarter</h2>
+      <p class="lede">Every morning, enter your recovery and sleep from your WHOOP (or any fitness tracker). Get a study plan that fits how rested you are, then track whether your sleep and your scores move together.</p>
+
+      <div class="tool-grid">
+        <a class="tool" href="planner.html">
+          <div class="icon" aria-hidden="true">🔋</div>
+          <h3>Study Planner</h3>
+          <p>Turns today's recovery score into a study plan: hard material on green days, shorter review blocks on red days, plus a bedtime for tonight.</p>
+        </a>
+        <a class="tool" href="tracker.html">
+          <div class="icon" aria-hidden="true">📊</div>
+          <h3>Sleep vs Scores</h3>
+          <p>Logs quiz and exam scores next to the sleep and recovery from that morning, so I can see whether better sleep means better grades.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- DID IT WORK? Carlos writes this after using the tools -->
+    <section class="card yours" aria-labelledby="worked-heading" style="margin-top:1.5rem">
+      <span class="label">Did It Work? · Carlos writes this part</span>
+      <h2 id="worked-heading">Did It Work?</h2>
+      <dl>
+        <dt>How I used it:</dt>
+        <dd>Carlos: how many days you used the planner and how many scores you logged.</dd>
+
+        <dt>Did it fix the problem? How do I know:</dt>
+        <dd>Carlos: compare your numbers on the Sleep vs Scores page to your "fixed" target. "Not yet" is an OK answer.</dd>
+
+        <dt>Tested by (classmate's first name), and what I changed:</dt>
+        <dd>Carlos: who tried it, what they said, and the change you made because of it.</dd>
+
+        <dt>What I decided vs what AI built:</dt>
+        <dd>Carlos: what you chose (the problem, the targets, the idea of using your fitness tracker) and what Claude built (the HTML, CSS and JavaScript).</dd>
+      </dl>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Recharge · Carlos · BMIS 235 HTML-4</p>
+  </footer>
 </body>
 </html>

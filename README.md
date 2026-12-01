@@ -1,15 +1,18 @@
-# BMIS 235 · HTML-3 · Links + CSS: Your Own Site
+# HTML-4: Recharge
 
-**Name:** YOUR NAME
-**GU username:** YOUR-GU-USERNAME
+**By:** Carlos
+**Path:** Path 2 · Full Build (AI-assisted)
+**Live site:** https://bmis235-html-4.pages.dev
 
-My live page: https://YOUR-GITHUB-USERNAME.github.io/bmis235-html-3/
+A study site that uses my fitness tracker (WHOOP) to plan and track studying. The problem statement is at the top of the home page.
 
-Instructions: https://gu-27.github.io/html-module/html-3.html
+## Pages
+- `index.html`: The Problem, My Tools, Did It Work?
+- `planner.html`: Study Planner. Enter the morning's recovery and sleep, get a study plan and a bedtime.
+- `tracker.html`: Sleep vs Scores. Logs quiz and exam scores next to that day's recovery and sleep.
 
-## What's in this folder
+## What made what
+- **I decided:** the problem, the problem statement, the targets, and using my fitness tracker data.
+- **Claude built:** the HTML, CSS and JavaScript.
 
-- `index.html` — your home page (keep this name)
-- `page1.html`, `page2.html`, `page3.html` — rename these to your own page names
-- `styles.css` — your brand: one file that styles every page linked to it
-- `img/` — your menu images (replace these with the ones you make in Excel)
+Data is saved in the browser (localStorage) on the device you use.

@@ -107,6 +107,34 @@ input:focus, select:focus { outline: 2px solid var(--green); outline-offset: 1px
 .btn.small { padding: .25rem .75rem; font-size: .85rem; }
 .btn-row { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; }
 
+/* ---------- Morning routine ---------- */
+.checklist { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .6rem; }
+.checklist .check { font-size: 1.02rem; cursor: pointer; }
+.big-timer {
+  font-family: var(--mono); font-size: clamp(3.5rem, 15vw, 6rem); font-weight: 800;
+  text-align: center; margin: .5rem 0;
+}
+.bar { height: 10px; background: var(--panel-2); border-radius: 999px; overflow: hidden; margin: .5rem 0 1rem; }
+.bar > div { height: 100%; width: 0; background: var(--green); border-radius: 999px; transition: width .4s; }
+.btn:disabled { background: #3a414c; color: var(--muted); cursor: not-allowed; filter: none; }
+
+/* ---------- Choice chips ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip {
+  font: inherit; font-weight: 700; color: var(--ink); background: var(--panel-2);
+  border: 2px solid var(--line); border-radius: 999px; padding: .4rem .9rem; cursor: pointer;
+}
+.chip[aria-pressed="true"] { border-color: var(--green); color: var(--green); }
+
+/* ---------- Comparison bars ---------- */
+.compare { display: grid; gap: 1.1rem; margin-top: 1rem; }
+.compare h3 { margin: 0 0 .4rem; font-size: .95rem; }
+.cbar { display: grid; grid-template-columns: 8.5rem 1fr 3.5rem; gap: .6rem; align-items: center; font-size: .9rem; margin: .3rem 0; }
+.cbar .track { background: var(--panel-2); border-radius: 6px; height: 18px; overflow: hidden; }
+.cbar .fill { height: 100%; border-radius: 6px; }
+.cbar .val { font-weight: 800; text-align: right; }
+@media (max-width: 480px) { .cbar { grid-template-columns: 6.5rem 1fr 3rem; font-size: .85rem; } }
+
 /* ---------- Recovery dial ---------- */
 .result { display: grid; grid-template-columns: 170px 1fr; gap: 1.5rem; align-items: center; }
 @media (max-width: 600px) { .result { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
@@ -141,3 +169,6 @@ th { color: var(--muted); font-weight: 700; font-size: .82rem; }
 .chart svg { display: block; width: 100%; height: auto; }
 
 footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 1.5rem 0 2.5rem; }
+
+.flabel { font-weight: 700; font-size: .92rem; }
+.yours dd.filled { color: var(--ink); font-style: normal; }

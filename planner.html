@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Carlos">
+  <title>Recharge | Study Planner</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2740%27 fill=%27none%27 stroke=%27%2316ec06%27 stroke-width=%2714%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Re<span>charge</span></a>
+      <nav aria-label="Main menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="planner.html" aria-current="page">Study Planner</a></li>
+          <li><a href="tracker.html">Sleep vs Scores</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Study Planner</h1>
+    <p class="lede">Open your WHOOP app in the morning, copy two numbers here, and get today's study plan.</p>
+
+    <section class="card">
+      <span class="label">Morning check-in</span>
+      <form id="form">
+        <div class="fields">
+          <div class="field">
+            <label for="date">Date</label>
+            <input type="date" id="date" required>
+          </div>
+          <div class="field">
+            <label for="recovery">Recovery (%)</label>
+            <input type="number" id="recovery" min="0" max="100" step="1" required placeholder="e.g. 54">
+          </div>
+          <div class="field">
+            <label for="sleep">Hours of sleep</label>
+            <input type="number" id="sleep" min="0" max="16" step="0.1" required placeholder="e.g. 6.5">
+          </div>
+          <div class="field">
+            <label for="hours">Hours I can study today</label>
+            <select id="hours">
+              <option value="1">1 hour</option>
+              <option value="2" selected>2 hours</option>
+              <option value="3">3 hours</option>
+              <option value="4">4 hours</option>
+              <option value="5">5 hours</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="wake">Wake-up time tomorrow</label>
+            <input type="time" id="wake" value="07:30" required>
+          </div>
+          <div class="field">
+            <label for="goal">Sleep goal (hours)</label>
+            <select id="goal">
+              <option value="7">7 hours</option>
+              <option value="7.5">7.5 hours</option>
+              <option value="8" selected>8 hours</option>
+              <option value="8.5">8.5 hours</option>
+              <option value="9">9 hours</option>
+            </select>
+          </div>
+        </div>
+        <p style="margin:1rem 0 0"><label class="check"><input type="checkbox" id="exam"> I have a quiz or exam in the next 3 days</label></p>
+        <div class="btn-row"><button class="btn" type="submit">Make my plan</button></div>
+        <p class="note" id="saved" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card hidden" id="out" aria-live="polite">
+      <div class="result">
+        <svg class="dial" viewBox="0 0 120 120" role="img" id="dial" aria-label="Recovery score"></svg>
+        <div>
+          <span class="zone-tag" id="zone-tag"></span>
+          <h2 id="headline" style="margin-top:.5rem"></h2>
+          <p class="note" id="why" style="margin:0"></p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:1.5rem">Today's study blocks</h3>
+      <ul class="plan" id="plan"></ul>
+
+      <h3 style="margin-top:1.5rem">Tonight</h3>
+      <ul class="plan" id="tonight"></ul>
+
+      <div class="btn-row">
+        <a class="btn ghost" href="tracker.html">Log a quiz score</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>How the plan works</h2>
+      <p class="note" style="margin-top:0">WHOOP puts recovery in three zones. The plan changes how long you study at a time and what kind of work you do.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Zone</th><th>Recovery</th><th>Block length</th><th>Best for</th></tr></thead>
+          <tbody>
+            <tr><td><span class="zone-tag zone-green">Green</span></td><td>67 to 100%</td><td>50 min, 10 min break</td><td>New and hardest material</td></tr>
+            <tr><td><span class="zone-tag zone-yellow">Yellow</span></td><td>34 to 66%</td><td>30 min, 5 min break</td><td>Practice problems, then review</td></tr>
+            <tr><td><span class="zone-tag zone-red">Red</span></td><td>0 to 33%</td><td>20 min, 5 min break</td><td>Review and flashcards, early bedtime</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Recharge · Carlos · BMIS 235 HTML-4</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const COLORS = { green: "#16ec06", yellow: "#ffde00", red: "#ff4d4d" };
+    const ZONES = {
+      green: {
+        focus: 50, rest: 10,
+        headline: "Green day: go after the hard stuff",
+        why: "You're well recovered, so this is the best day for new material and the topics you find hardest.",
+        tasks: ["Hardest topic first: new notes, lecture slides or the reading", "Practice problems on what you just learned", "Work ahead on homework that's due later", "Teach it back: explain the topic out loud without notes"],
+        last: "Quick review: write 3 things you learned today"
+      },
+      yellow: {
+        focus: 30, rest: 5,
+        headline: "Yellow day: shorter blocks, steady work",
+        why: "You're partly recovered. Shorter blocks keep your focus up, and mixing practice with review keeps it from feeling heavy.",
+        tasks: ["Practice problems on one topic, hardest first", "Review your notes from this week", "Homework that's due soonest", "Flashcards on anything you missed"],
+        last: "Quick review: write 3 things you learned today"
+      },
+      red: {
+        focus: 20, rest: 5,
+        headline: "Red day: review, don't cram",
+        why: "Your body is low on recovery. Stick to review and things you already know, and protect tonight's sleep.",
+        tasks: ["Flashcards on material you already learned", "Re-do problems you got right before", "Reread your notes and highlight what's unclear", "Make a list of questions to ask in class"],
+        last: "Write down what's still unclear for tomorrow, then call it a night"
+      }
+    };
+
+    function fmtTime(mins) {
+      mins = ((mins % 1440) + 1440) % 1440;
+      const h = Math.floor(mins / 60), m = Math.round(mins % 60);
+      const h12 = ((h + 11) % 12) + 1;
+      return `${h12}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
+    }
+
+    function drawDial(pct, zone) {
+      const r = 50, c = 2 * Math.PI * r, len = c * pct / 100;
+      $("dial").innerHTML = `
+        <circle cx="60" cy="60" r="${r}" fill="none" stroke="#2a313b" stroke-width="12"/>
+        <circle cx="60" cy="60" r="${r}" fill="none" stroke="${COLORS[zone]}" stroke-width="12"
+          stroke-linecap="round" stroke-dasharray="${len} ${c}" transform="rotate(-90 60 60)"/>
+        <text x="60" y="66" text-anchor="middle" font-size="26" font-weight="900" fill="#eef1f5">${pct}%</text>
+        <text x="60" y="84" text-anchor="middle" font-size="10" fill="#9aa3b2" letter-spacing="1.5">RECOVERY</text>`;
+      $("dial").setAttribute("aria-label", `Recovery ${pct} percent, ${zone} zone`);
+    }
+
+    function makePlan(e) {
+      e.preventDefault();
+      const recovery = Math.round(Number($("recovery").value));
+      const sleep = Number($("sleep").value);
+      const zone = Data.zone(recovery);
+      const z = ZONES[zone];
+      const exam = $("exam").checked;
+
+      Data.saveDay({ date: $("date").value, recovery, sleepHours: sleep });
+      $("saved").textContent = `Saved ${$("date").value} to your Sleep vs Scores log.`;
+
+      drawDial(recovery, zone);
+      $("zone-tag").className = "zone-tag zone-" + zone;
+      $("zone-tag").textContent = zone + " zone";
+      $("headline").textContent = z.headline;
+      $("why").textContent = z.why;
+
+      // Fit as many blocks as the available time allows
+      const total = Number($("hours").value) * 60;
+      const n = Math.max(1, Math.floor((total + z.rest) / (z.focus + z.rest)));
+      const items = [];
+      for (let i = 0; i < n; i++) {
+        const task = i === n - 1 && n > 1 ? z.last : z.tasks[i % z.tasks.length];
+        items.push(`<li><span class="t">Block ${i + 1}</span><span><strong>${z.focus} min:</strong> ${esc(task)}${i < n - 1 ? ` <span class="note">then a ${z.rest}-min break, phone stays away</span>` : ""}</span></li>`);
+      }
+      $("plan").innerHTML = items.join("");
+
+      // Tonight: bedtime from wake time and sleep goal (+15 min to fall asleep)
+      const [wh, wm] = $("wake").value.split(":").map(Number);
+      const goal = Number($("goal").value);
+      const bedtime = wh * 60 + wm - goal * 60 - 15;
+      const tonight = [
+        `<li><span class="t">${fmtTime(bedtime - 30)}</span><span>Screens down. Pack your bag and lay out tomorrow's stuff.</span></li>`,
+        `<li><span class="t">${fmtTime(bedtime)}</span><span>In bed, lights out. That gives you about ${goal} hours of sleep before ${fmtTime(wh * 60 + wm)}.</span></li>`
+      ];
+      if (sleep < 7) tonight.unshift(`<li><span class="t">Heads up</span><span>You slept ${sleep} hours last night. Most college-age adults need 7 to 9, so tonight's bedtime matters.</span></li>`);
+      if (exam) tonight.push(`<li><span class="t">Exam soon</span><span>Don't stay up late cramming. Sleep is when your brain locks in what you studied, so a full night helps more than an extra hour of review.</span></li>`);
+      $("tonight").innerHTML = tonight.join("");
+
+      $("out").classList.remove("hidden");
+      $("out").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // Prefill today's numbers if already entered
+    $("date").value = Data.today();
+    function prefill() {
+      const day = Data.dayFor(Data.load(), $("date").value);
+      if (day) { $("recovery").value = day.recovery; $("sleep").value = day.sleepHours; }
+    }
+    prefill();
+    $("date").addEventListener("change", prefill);
+    $("form").addEventListener("submit", makePlan);
+  </script>
+</body>
+</html>

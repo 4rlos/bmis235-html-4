@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Carlos">
+  <title>Recharge | Sleep vs Scores</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2740%27 fill=%27none%27 stroke=%27%2316ec06%27 stroke-width=%2714%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Re<span>charge</span></a>
+      <nav aria-label="Main menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="planner.html">Study Planner</a></li>
+          <li><a href="tracker.html" aria-current="page">Sleep vs Scores</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Sleep vs Scores</h1>
+    <p class="lede">Log every quiz, exam or homework score. Each one is matched with your recovery and sleep from that morning, so you can see if sleep and grades move together.</p>
+
+    <section class="card">
+      <span class="label">Log a score</span>
+      <form id="form">
+        <div class="fields">
+          <div class="field">
+            <label for="date">Date</label>
+            <input type="date" id="date" required>
+          </div>
+          <div class="field">
+            <label for="cls">Class</label>
+            <input type="text" id="cls" list="cls-list" required placeholder="e.g. Econ 201" maxlength="40">
+            <datalist id="cls-list"></datalist>
+          </div>
+          <div class="field">
+            <label for="what">What</label>
+            <select id="what">
+              <option>Quiz</option>
+              <option>Exam</option>
+              <option>Homework</option>
+              <option>Lab</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="score">Score (%)</label>
+            <input type="number" id="score" min="0" max="120" step="1" required placeholder="e.g. 82">
+          </div>
+          <div class="field">
+            <label for="recovery">Recovery that morning (%)</label>
+            <input type="number" id="recovery" min="0" max="100" step="1" required placeholder="from WHOOP">
+          </div>
+          <div class="field">
+            <label for="sleep">Sleep the night before (hours)</label>
+            <input type="number" id="sleep" min="0" max="16" step="0.1" required placeholder="from WHOOP">
+          </div>
+        </div>
+        <p class="note" id="prefill-note"></p>
+        <div class="btn-row"><button class="btn" type="submit">Save score</button></div>
+        <p class="note" id="saved" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <span class="label">The proof</span>
+      <h2>Do I score better when I'm recovered?</h2>
+      <div class="stats">
+        <div class="stat"><div class="num" id="s-green" style="color:var(--green)">–</div><div class="lbl" id="l-green">avg score on green days</div></div>
+        <div class="stat"><div class="num" id="s-yellow" style="color:var(--yellow)">–</div><div class="lbl" id="l-yellow">avg score on yellow days</div></div>
+        <div class="stat"><div class="num" id="s-red" style="color:var(--red)">–</div><div class="lbl" id="l-red">avg score on red days</div></div>
+        <div class="stat"><div class="num" id="s-sleep">–</div><div class="lbl">avg sleep, last 7 check-ins</div></div>
+      </div>
+      <p class="note" id="summary"></p>
+      <div class="chart" id="chart"></div>
+    </section>
+
+    <section class="card">
+      <h2>My scores</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Date</th><th>Class</th><th>What</th><th>Score</th><th>Recovery</th><th>Sleep</th><th></th></tr></thead>
+          <tbody id="score-rows"></tbody>
+        </table>
+      </div>
+
+      <h2 style="margin-top:1.5rem">Morning check-ins</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Date</th><th>Recovery</th><th>Sleep</th><th></th></tr></thead>
+          <tbody id="day-rows"></tbody>
+        </table>
+      </div>
+
+      <p class="note">Your data is saved in this browser on this device only. Download a copy before switching computers.</p>
+      <div class="btn-row">
+        <button class="btn ghost" id="export" type="button">Download my data (CSV)</button>
+        <button class="btn ghost" id="reset" type="button">Erase all data</button>
+      </div>
+      <div id="reset-confirm" class="card hidden" style="margin-top:1rem;background:var(--panel-2)">
+        <p style="margin-top:0"><strong>Erase every score and check-in?</strong> This can't be undone.</p>
+        <div class="btn-row" style="margin-top:.5rem">
+          <button class="btn" id="reset-yes" type="button">Yes, erase it</button>
+          <button class="btn ghost" id="reset-no" type="button">Cancel</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Recharge · Carlos · BMIS 235 HTML-4</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const COLORS = { green: "#16ec06", yellow: "#ffde00", red: "#ff4d4d" };
+    const avg = a => a.reduce((s, x) => s + x, 0) / a.length;
+
+    function prefill() {
+      const day = Data.dayFor(Data.load(), $("date").value);
+      if (day) {
+        $("recovery").value = day.recovery;
+        $("sleep").value = day.sleepHours;
+        $("prefill-note").textContent = "Recovery and sleep filled in from your morning check-in.";
+      } else {
+        $("prefill-note").textContent = "";
+      }
+    }
+
+    // Each score joined with that day's check-in
+    function joined(d) {
+      return d.scores.map(s => ({ ...s, day: Data.dayFor(d, s.date) }))
+                     .sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+    }
+
+    function render() {
+      const d = Data.load();
+      const rows = joined(d);
+
+      // classes typed before
+      $("cls-list").innerHTML = [...new Set(d.scores.map(s => s.cls))].map(c => `<option value="${esc(c)}">`).join("");
+
+      // averages by zone
+      const withDay = rows.filter(r => r.day);
+      ["green", "yellow", "red"].forEach(z => {
+        const list = withDay.filter(r => Data.zone(r.day.recovery) === z).map(r => r.score);
+        $("s-" + z).textContent = list.length ? Math.round(avg(list)) + "%" : "–";
+        $("l-" + z).textContent = `avg score on ${z} days (${list.length} score${list.length === 1 ? "" : "s"})`;
+      });
+      const days = d.days.slice().sort((a, b) => b.date.localeCompare(a.date));
+      const last7 = days.slice(0, 7);
+      $("s-sleep").textContent = last7.length ? avg(last7.map(x => x.sleepHours)).toFixed(1) + "h" : "–";
+
+      // plain-language summary: 7+ hours vs under 7
+      const rested = withDay.filter(r => r.day.sleepHours >= 7).map(r => r.score);
+      const tired = withDay.filter(r => r.day.sleepHours < 7).map(r => r.score);
+      if (rested.length && tired.length) {
+        const diff = Math.round(avg(rested) - avg(tired));
+        $("summary").textContent = `After 7+ hours of sleep you average ${Math.round(avg(rested))}%. After less than 7 you average ${Math.round(avg(tired))}%. ` +
+          (diff > 0 ? `That's ${diff} points better when rested.` : diff < 0 ? `That's ${-diff} points lower when rested, so sleep may not be the main thing here.` : "No difference so far.") +
+          (withDay.length < 6 ? " Log more scores before trusting this." : "");
+      } else {
+        $("summary").textContent = "Log scores after both short nights (under 7 hours) and full nights (7+) to compare them.";
+      }
+
+      drawChart(withDay);
+
+      $("score-rows").innerHTML = rows.length ? rows.map(r => {
+        const z = r.day ? Data.zone(r.day.recovery) : null;
+        return `<tr>
+          <td>${r.date}</td><td>${esc(r.cls)}</td><td>${esc(r.what)}</td>
+          <td><strong>${r.score}%</strong></td>
+          <td>${r.day ? `<span style="color:${COLORS[z]};font-weight:800">${r.day.recovery}%</span>` : "–"}</td>
+          <td>${r.day ? r.day.sleepHours + "h" : "–"}</td>
+          <td><button class="btn ghost small" data-del-score="${r.id}">Delete</button></td>
+        </tr>`;
+      }).join("") : `<tr><td colspan="7" class="note">No scores yet.</td></tr>`;
+
+      $("day-rows").innerHTML = days.length ? days.map(x => `<tr>
+          <td>${x.date}</td>
+          <td><span style="color:${COLORS[Data.zone(x.recovery)]};font-weight:800">${x.recovery}%</span></td>
+          <td>${x.sleepHours}h</td>
+          <td><button class="btn ghost small" data-del-day="${x.date}">Delete</button></td>
+        </tr>`).join("") : `<tr><td colspan="4" class="note">No check-ins yet. <a href="planner.html">Do one in the Study Planner.</a></td></tr>`;
+    }
+
+    // Scatter chart: hours of sleep (x) vs score (y), dots colored by recovery zone
+    function drawChart(rows) {
+      if (rows.length < 2) { $("chart").innerHTML = ""; return; }
+      const W = Math.max(300, Math.round($("chart").clientWidth) || 640), H = 260;
+      const pad = { l: 42, r: 14, t: 14, b: 40 };
+      const xs = rows.map(r => r.day.sleepHours);
+      const xMin = Math.floor(Math.min(4, ...xs)), xMax = Math.ceil(Math.max(10, ...xs));
+      const yMax = Math.max(100, ...rows.map(r => r.score));
+      const X = v => pad.l + (v - xMin) / (xMax - xMin) * (W - pad.l - pad.r);
+      const Y = v => pad.t + (1 - v / yMax) * (H - pad.t - pad.b);
+      let grid = "";
+      for (let v = 0; v <= 100; v += 25) {
+        grid += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2a313b"/>
+                 <text x="${pad.l - 6}" y="${Y(v) + 4}" font-size="11" text-anchor="end" fill="#9aa3b2">${v}%</text>`;
+      }
+      for (let h = xMin; h <= xMax; h++) {
+        grid += `<text x="${X(h)}" y="${H - pad.b + 16}" font-size="11" text-anchor="middle" fill="#9aa3b2">${h}h</text>`;
+      }
+      const seven = `<line x1="${X(7)}" x2="${X(7)}" y1="${pad.t}" y2="${H - pad.b}" stroke="#4da3ff" stroke-dasharray="5 4"/>
+        <text x="${X(7) + 5}" y="${pad.t + 11}" font-size="11" fill="#4da3ff">7 hours</text>`;
+      const dots = rows.map(r => `<circle cx="${X(r.day.sleepHours)}" cy="${Y(r.score)}" r="7" fill="${COLORS[Data.zone(r.day.recovery)]}" stroke="#0d0f12" stroke-width="2">
+          <title>${esc(r.date)} · ${esc(r.cls)} ${esc(r.what)}: ${r.score}% after ${r.day.sleepHours}h sleep, ${r.day.recovery}% recovery</title></circle>`).join("");
+      $("chart").innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Scores compared to hours of sleep">
+          ${grid}${seven}${dots}
+          <text x="${(pad.l + W - pad.r) / 2}" y="${H - 6}" font-size="12" text-anchor="middle" fill="#eef1f5">Hours of sleep the night before</text>
+        </svg>`;
+    }
+
+    // ---- events ----
+    $("date").value = Data.today();
+    prefill();
+    $("date").addEventListener("change", prefill);
+
+    $("form").addEventListener("submit", e => {
+      e.preventDefault();
+      const date = $("date").value;
+      Data.saveDay({ date, recovery: Math.round(Number($("recovery").value)), sleepHours: Number($("sleep").value) });
+      Data.update(d => d.scores.push({ id: Date.now(), date, cls: $("cls").value.trim(), what: $("what").value, score: Number($("score").value) }));
+      $("saved").textContent = `Saved: ${$("cls").value.trim()} ${$("what").value.toLowerCase()}, ${$("score").value}%.`;
+      $("score").value = "";
+      render();
+    });
+
+    document.addEventListener("click", e => {
+      const s = e.target.dataset.delScore, day = e.target.dataset.delDay;
+      if (s) { Data.update(d => { d.scores = d.scores.filter(x => String(x.id) !== s); }); render(); }
+      if (day) { Data.update(d => { d.days = d.days.filter(x => x.date !== day); }); render(); prefill(); }
+    });
+
+    $("export").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([Data.toCSV(Data.load())], { type: "text/csv" }));
+      a.download = `recharge-data-${Data.today()}.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+    $("reset").addEventListener("click", () => $("reset-confirm").classList.remove("hidden"));
+    $("reset-no").addEventListener("click", () => $("reset-confirm").classList.add("hidden"));
+    $("reset-yes").addEventListener("click", () => {
+      Data.save({ days: [], scores: [] });
+      $("reset-confirm").classList.add("hidden");
+      render(); prefill();
+    });
+
+    render();
+    let t;
+    window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(render, 200); });
+  </script>
+</body>
+</html>

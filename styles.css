@@ -172,3 +172,62 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 1.
 
 .flabel { font-weight: 700; font-size: .92rem; }
 .yours dd.filled { color: var(--ink); font-style: normal; }
+
+/* ---------- More color (classmate feedback: "a bit generic") ---------- */
+:root { --pink: #ff4fd8; --orange: #ff8a3d; --purple: #8b5cf6; --cyan: #22d3ee; }
+body {
+  background:
+    radial-gradient(900px 500px at 10% -10%, rgba(139, 92, 246, .25), transparent 60%),
+    radial-gradient(800px 500px at 100% 10%, rgba(34, 211, 238, .18), transparent 60%),
+    radial-gradient(700px 600px at 50% 110%, rgba(22, 236, 6, .12), transparent 60%),
+    var(--bg);
+}
+.site-header { background: rgba(10, 12, 15, .75); backdrop-filter: blur(8px); border-bottom: 0; position: relative; }
+.site-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: linear-gradient(90deg, var(--green), var(--cyan), var(--purple), var(--pink), var(--orange));
+}
+.brand span {
+  background: linear-gradient(90deg, var(--green), var(--cyan));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+nav a[aria-current="page"] { background: linear-gradient(90deg, var(--green), var(--cyan)); }
+h1 {
+  background: linear-gradient(90deg, #fff 0%, var(--cyan) 55%, var(--purple) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.label { color: var(--cyan); }
+.card { background: rgba(22, 26, 32, .82); box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+.btn { background: linear-gradient(90deg, var(--green), var(--cyan)); transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(34, 211, 238, .35); filter: none; }
+.btn.ghost { background: transparent; }
+.btn.ghost:hover { box-shadow: none; border-color: var(--cyan); }
+.btn:disabled { background: #3a414c; box-shadow: none; transform: none; }
+
+/* Tool cards: each tool gets its own color */
+.tool { position: relative; overflow: hidden; border: 0; padding-top: 1.5rem; }
+.tool::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; }
+.tool:nth-child(1) { background: linear-gradient(160deg, rgba(255, 138, 61, .22), rgba(255, 79, 216, .12) 60%, rgba(22, 26, 32, .9)); }
+.tool:nth-child(1)::before { background: linear-gradient(90deg, var(--orange), var(--pink)); }
+.tool:nth-child(2) { background: linear-gradient(160deg, rgba(34, 211, 238, .22), rgba(139, 92, 246, .14) 60%, rgba(22, 26, 32, .9)); }
+.tool:nth-child(2)::before { background: linear-gradient(90deg, var(--cyan), var(--purple)); }
+.tool:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 14px 34px rgba(139, 92, 246, .3); }
+.tool .icon { font-size: 2.2rem; display: inline-block; transition: transform .2s; }
+.tool:hover .icon { transform: scale(1.15) rotate(-6deg); }
+.tool p { color: #c9cfda; }
+
+/* Checklist and chips */
+.checklist li {
+  background: rgba(30, 35, 43, .7); border-radius: 10px; padding: .6rem .8rem;
+  border-left: 4px solid var(--purple); transition: border-color .2s, background .2s;
+}
+.checklist li:has(input:checked) { border-left-color: var(--green); background: rgba(22, 236, 6, .08); }
+.chip[aria-pressed="true"] { border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 12px rgba(34, 211, 238, .35); }
+.bar > div { background: linear-gradient(90deg, var(--green), var(--cyan), var(--purple)); }
+.big-timer {
+  background: linear-gradient(90deg, var(--orange), var(--pink), var(--purple));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.plan li { border-left: 4px solid var(--cyan); }
+.plan .t { color: var(--cyan); min-width: 1.5rem; }
+footer p::before { content: "⚡ "; }

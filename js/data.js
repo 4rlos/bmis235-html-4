@@ -1,9 +1,10 @@
 // Shared data for Recharge. Everything is saved in this browser (localStorage).
+// One entry per day:
+// {date: "YYYY-MM-DD", scoreFirst: true/false, recovery, routineDone, energy (1-5),
+//  classes: "all" | "some" | "none", planned, done}
 const Data = (() => {
-  const KEY = "recharge-v1";
-  const blank = () => ({ days: [], scores: [] });
-  // days:   {date: "YYYY-MM-DD", recovery, sleepHours}
-  // scores: {id, date: "YYYY-MM-DD", cls, what, score}
+  const KEY = "recharge-v2";
+  const blank = () => ({ days: [] });
   let memory = null;
 
   function load() {
@@ -16,11 +17,9 @@ const Data = (() => {
     memory = d;
     try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* storage blocked */ }
   }
-  function update(fn) { const d = load(); fn(d); save(d); return d; }
 
-  function today(offset = 0) {
+  function today() {
     const x = new Date();
-    x.setDate(x.getDate() + offset);
     return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`;
   }
 
@@ -31,23 +30,31 @@ const Data = (() => {
     return "red";
   }
 
-  function saveDay(entry) {
-    return update(d => {
-      d.days = d.days.filter(x => x.date !== entry.date);
-      d.days.push(entry);
-    });
+  function getDay(date) { return load().days.find(x => x.date === date) || null; }
+
+  // Merge new fields into that day's entry (morning and evening fill different parts)
+  function saveDay(date, fields) {
+    const d = load();
+    const i = d.days.findIndex(x => x.date === date);
+    if (i >= 0) d.days[i] = { ...d.days[i], ...fields };
+    else d.days.push({ date, ...fields });
+    save(d);
+    return d;
   }
 
-  function dayFor(d, date) { return d.days.find(x => x.date === date); }
+  function deleteDay(date) {
+    const d = load();
+    d.days = d.days.filter(x => x.date !== date);
+    save(d);
+  }
 
   function toCSV(d) {
-    const rows = [["type", "date", "recovery_pct", "sleep_hours", "class", "what", "score_pct"]];
-    d.days.forEach(x => rows.push(["day", x.date, x.recovery, x.sleepHours, "", "", ""]));
-    d.scores.forEach(s => rows.push(["score", s.date, "", "", s.cls, s.what, s.score]));
+    const cols = ["date", "scoreFirst", "recovery", "routineDone", "energy", "classes", "planned", "done"];
+    const rows = [cols].concat(d.days.map(x => cols.map(c => x[c] ?? "")));
     return rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
   }
 
-  return { load, save, update, today, zone, saveDay, dayFor, toCSV };
+  return { load, save, today, zone, getDay, saveDay, deleteDay, toCSV };
 })();
 
 function esc(s) {
